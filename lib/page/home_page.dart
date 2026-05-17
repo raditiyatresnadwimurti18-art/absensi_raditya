@@ -3,11 +3,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:absensi_raditya/api/controllers/attendance_controller.dart';
 import 'package:absensi_raditya/api/preferences.dart';
+import 'package:absensi_raditya/api/geocoding_service.dart';
 import 'package:absensi_raditya/models/absen_inout.dart';
 import 'package:absensi_raditya/theme/app_theme.dart';
 import 'package:absensi_raditya/widgets/home/home_appbar.dart';
@@ -133,8 +133,7 @@ class _HomePageState extends State<HomePage>
     setState(() => isLoading = true);
     try {
       final pos = await _getGeoLocation();
-      final marks = await placemarkFromCoordinates(pos.latitude, pos.longitude);
-      final address = "${marks[0].street}, ${marks[0].locality}";
+      final address = await getAddressHelper(pos.latitude, pos.longitude);
       final prefix = isCheckIn ? "check_in" : "check_out";
 
       final data = {

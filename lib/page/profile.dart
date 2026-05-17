@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -58,8 +57,7 @@ class _ProfilePageState extends State<ProfilePage> {
     if (pickedFile != null) {
       setState(() => _isLoading = true);
       try {
-        File file = File(pickedFile.path);
-        String base64Image = base64Encode(await file.readAsBytes());
+        String base64Image = base64Encode(await pickedFile.readAsBytes());
         await ProfileController.editFoto(
           base64String: base64Image,
           name: currentName,
